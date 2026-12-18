@@ -4,119 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>تحميل خيوط القضية</title>
-<meta name="description" content="تحميل تطبيق خيوط القضية — النسخة الكاملة">
+<meta http-equiv="refresh" content="2;url=https://github.com/ibrahimkobra/khoyout-alqadiya/releases/download/v24/khoyout-alqadiya-2.4.apk">
 <style>
-  *{box-sizing:border-box}
-  body{margin:0;background:#070a12;color:#eaf0fb;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
-       display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:20px}
-  .box{max-width:440px;width:100%}
-  .logo{font-size:44px;line-height:1;margin-bottom:10px}
-  h1{font-size:28px;margin:0 0 6px;background:linear-gradient(180deg,#ffe9a8,#f5c542);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .ver{color:#9fb0c9;font-size:14px;margin:0 0 22px}
-  p{color:#9fb0c9;font-size:14px;line-height:1.9;margin:10px 0}
-  button{width:100%;padding:18px;border:0;border-radius:18px;font-size:19px;font-weight:700;cursor:pointer;
-         background:linear-gradient(180deg,#ffe08a,#d9a521);color:#1a1405;font-family:inherit}
-  button:disabled{opacity:.55}
-  #bar{height:10px;background:#16233a;border-radius:99px;overflow:hidden;margin:18px 0 10px}
-  #fill{height:100%;width:0;background:linear-gradient(90deg,#f5c542,#ffe9a8);transition:width .2s}
-  .ok{color:#57c785}.err{color:#e05555}
-  code{background:#0d1626;padding:3px 8px;border-radius:8px;font-size:12px;word-break:break-all}
-  .foot{font-size:12px;color:#5f7089;margin-top:22px}
+body{margin:0;background:#070a12;color:#eaf0fb;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:20px}
+h1{font-size:26px;margin:0 0 10px;color:#f5c542}
+p{color:#9fb0c9;font-size:15px;line-height:1.9}
+a{display:inline-block;margin-top:14px;padding:16px 28px;border-radius:16px;text-decoration:none;
+background:linear-gradient(180deg,#ffe08a,#d9a521);color:#1a1405;font-weight:700;font-size:18px}
 </style>
 </head>
 <body>
-<div class="box">
-  <div class="logo">🕵️</div>
-  <h1>خيوط القضية</h1>
-  <p class="ver">النسخة الكاملة 2.4 · أندرويد ٧ وأحدث</p>
-  <div id="bar"><div id="fill"></div></div>
-  <button id="go" onclick="start()">⬇️ نزّل التطبيق</button>
-  <p id="st">الحجم ٤٣٫٤ ميجا — دوس الزرار وخلّي الصفحة مفتوحة</p>
-  <p style="font-size:12px">بصمة الملف: <code id="fp">62abf709…</code></p>
-  <p class="foot">لو التحميل وقف، جرّب تاني من نفس الزرار. الملف بيتجمّع في المتصفح وبعدها بيتحفظ في التنزيلات.</p>
+<div>
+<h1>خيوط القضية 2.4</h1>
+<p>بيحوّلك على التحميل…</p>
+<a href="https://github.com/ibrahimkobra/khoyout-alqadiya/releases/download/v24/khoyout-alqadiya-2.4.apk">⬇️ نزّل التطبيق (٤٣٫٤ ميجا)</a>
 </div>
-<script>
-var PARTS = ["p1.bin", "p2.bin"];
-var NAME = "khoyout-alqadiya-2.4.apk";
-var TOTAL = 45512296;
-var MD5 = "62abf709132b195b86fa050bd4336e1f";
-
-function el(id) { return document.getElementById(id); }
-function set(p, t) { el("fill").style.width = p + "%"; if (t) el("st").textContent = t; }
-
-function md5(buf) {
-  function rl(n, c) { return (n << c) | (n >>> (32 - c)); }
-  function ad(a, b) { var l = (a & 0xFFFF) + (b & 0xFFFF), m = (a >> 16) + (b >> 16) + (l >> 16); return (m << 16) | (l & 0xFFFF); }
-  var i, j, k, s = [], K = [], M = [], A, B, C, D, F, g, H = [];
-  var bytes = new Uint8Array(buf);
-  var n = bytes.length, bits = n * 8;
-  bytes = new Uint8Array((((n + 8) >> 6) + 1) * 64);
-  bytes.set(new Uint8Array(buf));
-  bytes[n] = 0x80;
-  for (i = 0; i < 4; i++) bytes[n + 1 + i] = (bits >>> (8 * i)) & 0xFF;
-  for (i = 0; i < 64; i++) K[i] = Math.floor(Math.abs(Math.sin(i + 1)) * 4294967296);
-  A = 1732584193; B = -271733879; C = -1732584194; D = 271733878;
-  var toHex = function (x) { var o = ""; for (var q = 0; q < 4; q++) { var b = (x >> (q * 8)) & 0xFF; o += ("0" + b.toString(16)).slice(-2); } return o; };
-  var out = "";
-  for (i = 0; i < bytes.length; i += 64) {
-    for (j = 0; j < 16; j++) M[j] = bytes[i + j * 4] | (bytes[i + j * 4 + 1] << 8) | (bytes[i + j * 4 + 2] << 16) | (bytes[i + j * 4 + 3] << 24);
-    var AA = A, BB = B, CC = C, DD = D;
-    for (j = 0; j < 64; j++) {
-      if (j < 16) { F = (B & C) | (~B & D); g = j; }
-      else if (j < 32) { F = (D & B) | (~D & C); g = (5 * j + 1) % 16; }
-      else if (j < 48) { F = B ^ C ^ D; g = (3 * j + 5) % 16; }
-      else { F = C ^ (B | ~D); g = (7 * j) % 16; }
-      s = j < 16 ? [7, 12, 17, 22] : j < 32 ? [5, 9, 14, 20] : j < 48 ? [4, 11, 16, 23] : [6, 10, 15, 21];
-      var tmp = D; D = C; C = B;
-      B = ad(B, rl(ad(ad(A, F), ad(K[j], M[g])), s[j % 4]));
-      A = tmp;
-    }
-    A = ad(A, AA); B = ad(B, BB); C = ad(C, CC); D = ad(D, DD);
-  }
-  [A, B, C, D].forEach(function (x) { out += toHex(x); });
-  return out;
-}
-
-async function start() {
-  var btn = el("go");
-  btn.disabled = true;
-  try {
-    var bufs = [], got = 0;
-    for (var i = 0; i < PARTS.length; i++) {
-      var r = await fetch(PARTS[i] + "?t=" + Date.now());
-      if (!r.ok) throw new Error("الجزء " + (i + 1) + " مش راضي ينزل (" + r.status + ")");
-      var reader = r.body.getReader(), chunks = [];
-      while (true) {
-        var res = await reader.read();
-        if (res.done) break;
-        chunks.push(res.value);
-        got += res.value.length;
-        set(Math.min(99, Math.round(got / TOTAL * 100)), "بنزّل… " + (got / 1048576).toFixed(1) + " من ٤٣٫٤ ميجا");
-      }
-      bufs.push(new Blob(chunks));
-    }
-    set(99, "بنجمّع الملف…");
-    var all = new Blob(bufs, { type: "application/vnd.android.package-archive" });
-    if (all.size !== TOTAL) throw new Error("حجم الملف مش مظبوط (" + all.size + ")");
-    set(99, "بنتأكد من الملف…");
-    try {
-      var h = md5(await all.arrayBuffer());
-      el("fp").textContent = h;
-      if (h !== MD5) throw new Error("الملف ناقص — جرّب تاني");
-    } catch (e) { if (e.message && e.message.indexOf("ناقص") > -1) throw e; }
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(all);
-    a.download = NAME;
-    document.body.appendChild(a);
-    a.click();
-    set(100, "");
-    el("st").innerHTML = '<span class="ok">تم ✓ الملف نزل — لو مش لاقيه، افتح «التنزيلات».</span>';
-  } catch (e) {
-    el("st").innerHTML = '<span class="err">' + e.message + '</span>';
-    btn.disabled = false;
-    el("fill").style.width = "0%";
-  }
-}
-</script>
 </body>
 </html>
